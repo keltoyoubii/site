@@ -37,19 +37,40 @@ docs/                 brief + moodboard (référence)
 Vidéo Vimeo en fond d'accueil (id `839054878`, mode background, sans overlay).
 Pour la changer : modifier l'`iframe` dans `index.html`.
 
-## Déployer (GitHub Pages)
-Settings → Pages → branche `claude/quirky-curie-i5rayc`, dossier `/ (root)`.
-En ligne sur `https://keltoyoubii.github.io/site/`.
+## Déployer
+Production : **Vercel**, branche `claude/quirky-curie-i5rayc` (déploiement automatique à chaque push / merge).
+- `maeldan.fr` → redirection 308 vers `www.maeldan.fr` (Production).
+- URL Vercel de secours : `https://site-alpha-ten-23.vercel.app`.
 
-## Domaine maeldan.fr (SEO)
+GitHub Pages déploie aussi la même branche, sans domaine personnalisé :
+`https://keltoyoubii.github.io/site/` (copie de secours, pas de fichier `CNAME`).
+
+## Domaine maeldan.fr (DNS chez OVH)
+Domaine et zone DNS chez OVH (serveurs `dns17.ovh.net` / `ns17.ovh.net`).
+Enregistrements du site :
+
+| Sous-domaine | Type | Cible |
+|---|---|---|
+| `@`   | A | `76.76.21.21` |
+| `www` | A | `76.76.21.21` |
+
+**Ne pas remplacer `76.76.21.21` par l'IP que Vercel recommande (`216.198.79.1`).**
+Cette plage récente (`216.198.79.x`) est bloquée par certains pare-feu d'entreprise :
+le site y tombe en `ERR_CONNECTION_TIMED_OUT` (constaté en décembre 2026).
+`76.76.21.21` reste acceptée par Vercel. Si Vercel → Settings → Domains passe un jour
+en « Invalid Configuration », c'est que cette IP n'est plus acceptée : revoir ce choix.
+
+Ne pas toucher aux enregistrements MX, SPF, SRV et TXT : ils servent aux e-mails OVH
+(inclus dans l'hébergement Starter, à ne pas résilier tant que les e-mails en dépendent).
+
 Le SEO (canonical, sitemap, Open Graph, JSON-LD) est configuré pour `https://maeldan.fr`.
-1. Acheter `maeldan.fr` (OVH, Gandi, Ionos…).
-2. Chez le registrar, créer 4 enregistrements A sur `@` :
-   `185.199.108.153` · `185.199.109.153` · `185.199.110.153` · `185.199.111.153`
-   et un CNAME `www` → `keltoyoubii.github.io`.
-3. GitHub → Settings → Pages → Custom domain : `maeldan.fr`, puis cocher **Enforce HTTPS**.
-4. Google Search Console : ajouter la propriété `maeldan.fr` (validation DNS) et
-   soumettre `https://maeldan.fr/sitemap.xml`.
+Google Search Console : propriété `maeldan.fr` (validation DNS), sitemap
+`https://maeldan.fr/sitemap.xml`.
+
+## Icônes SVG
+Exporter depuis Illustrator en décochant « Conserver les fonctions d'édition
+d'Illustrator » (sinon ~300 Ko de métadonnées par fichier). Optimiser ensuite :
+`npx svgo --multipass -p 2 fichier.svg`.
 
 ## SEO — à maintenir
 - `sitemap.xml` : ajouter une ligne `<url>` à chaque nouveau projet.
